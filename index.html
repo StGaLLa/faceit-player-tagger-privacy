@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FACEIT Player Tagger</title>
+    <meta name="description" content="Locally tag FACEIT players as Blocked or Approved and add private notes. Data stays on your device." />
+    <style>
+      :root{
+        --bg:#0b0c0f; --panel:#11131a; --border:#232633; --text:#e9eefc; --muted:#a9b3d6;
+        --faceit:#ff5500; --ok:#16a34a; --bad:#dc2626;
+      }
+      *{box-sizing:border-box}
+      body{
+        margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+        background: radial-gradient(1100px 600px at 20% 10%, rgba(255,85,0,.14), transparent 60%),
+                    radial-gradient(900px 500px at 90% 30%, rgba(22,163,74,.10), transparent 55%),
+                    var(--bg);
+        color:var(--text);
+      }
+      a{color:inherit}
+      .wrap{max-width:980px; margin:0 auto; padding:40px 20px 64px}
+      header{display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:10px 0 26px}
+      .brand{display:flex; gap:12px; align-items:center}
+      .logo{
+        width:44px; height:44px; border-radius:12px; background:var(--faceit);
+        display:grid; place-items:center; font-weight:900; color:#101114;
+      }
+      .title{margin:0; font-size:34px; line-height:1.1; letter-spacing:0}
+      .sub{margin:8px 0 0; color:var(--muted); max-width:62ch}
+      .pillrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+      .pill{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--border); background:rgba(17,19,26,.72); border-radius:999px; color:var(--muted); font-weight:600; font-size:13px}
+      .dot{width:8px; height:8px; border-radius:50%}
+      .grid{display:grid; grid-template-columns:1.2fr .8fr; gap:14px; margin-top:18px}
+      @media (max-width:860px){ .grid{grid-template-columns:1fr} header{flex-direction:column} }
+      .card{
+        border:1px solid var(--border); background:rgba(17,19,26,.78);
+        border-radius:12px; padding:18px;
+      }
+      h2{margin:0 0 10px; font-size:16px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted)}
+      ul{margin:0; padding-left:18px; color:var(--text)}
+      li{margin:8px 0; color:var(--muted)}
+      .k{color:var(--text); font-weight:700}
+      .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center;
+        padding:10px 14px; border-radius:10px; border:1px solid var(--border);
+        background:#0f1117; color:var(--text); text-decoration:none; font-weight:800; font-size:14px;
+      }
+      .btn.primary{background:var(--faceit); border-color:rgba(255,85,0,.55); color:#101114}
+      footer{margin-top:26px; color:var(--muted); font-size:13px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+      code{background:#0f1117; border:1px solid var(--border); padding:2px 6px; border-radius:6px; color:#d9e2ff}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <div class="brand">
+            <div class="logo" aria-hidden="true">F</div>
+            <div>
+              <h1 class="title">FACEIT Player Tagger</h1>
+              <p class="sub">Locally tag FACEIT players as <b>Blocked</b> or <b>Approved</b> and add private notes. Your data stays on your device.</p>
+            </div>
+          </div>
+          <div class="pillrow">
+            <div class="pill"><span class="dot" style="background:var(--ok)"></span> No account</div>
+            <div class="pill"><span class="dot" style="background:var(--ok)"></span> No tracking</div>
+            <div class="pill"><span class="dot" style="background:var(--ok)"></span> Local-only storage</div>
+            <div class="pill"><span class="dot" style="background:var(--faceit)"></span> Works on faceit.com</div>
+          </div>
+        </div>
+        <div class="card" style="min-width:260px">
+          <h2>Privacy Policy</h2>
+          <p style="margin:0; color:var(--muted); line-height:1.55">
+            Needed for Chrome Web Store submission.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="./privacy.html">Open Privacy Policy</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>What It Does</h2>
+          <ul>
+            <li><span class="k">Tag players</span> on FACEIT profiles as Blocked or Approved.</li>
+            <li><span class="k">Add a private note</span> per player (stored locally).</li>
+            <li><span class="k">Visual markers</span> help you recognize tagged players across FACEIT pages.</li>
+            <li><span class="k">Import / export</span> your tags as JSON from the Options page.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Technical Notes</h2>
+          <ul>
+            <li>Uses <code>chrome.storage.local</code> to store tags and notes.</li>
+            <li>No remote code, no analytics, no server calls.</li>
+            <li>Requires host access to <code>https://www.faceit.com/*</code> to show the UI and markers.</li>
+          </ul>
+          <div class="cta">
+            <a class="btn" href="./privacy.html">Privacy Policy URL</a>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <div>FACEIT Player Tagger</div>
+        <div><a href="./privacy.html">Privacy Policy</a></div>
+      </footer>
+    </div>
+  </body>
+</html>
+
